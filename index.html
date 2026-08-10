@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="The Multi-Customer Operations Leakage Calculator — estimate the coordination capacity consumed by fragmented customer workflows." />
+<title>The Multi-Customer Operations Leakage Calculator — Gemba Concepts</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header" role="banner">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Gemba Concepts home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Gemba Concepts</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#calculator">Calculator</a>
+      <a href="#comparison">The shift</a>
+      <a href="#final-cta">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Multi-Customer Order Visibility Diagnostic</p>
+        <h1 id="hero-title">One customer runs on a system. How much are the others costing you in follow-ups?</h1>
+        <p class="lede">
+          Estimate the time your team spends translating orders, updating customers, entering the same
+          information twice and following up on dispatch status.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#calculator" data-event="hero_cta_clicked">Calculate My Leakage</a>
+          <p class="reassurance">Instant result. No sign-up required.</p>
+        </div>
+        <p class="microcopy">10 quick inputs. Instant result. No report required.</p>
+      </div>
+
+      <!-- Restrained visual: multiple channels converging into an overloaded ops team -->
+      <figure class="hero-visual" aria-label="Diagram: five customer channels — portal, Excel, WhatsApp, email, calls — converging on one operations team">
+        <svg viewBox="0 0 520 380" role="img" xmlns="http://www.w3.org/2000/svg">
+          <title>Multiple customer channels converging on one operations team</title>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#4b5563" />
+            </marker>
+          </defs>
+          <!-- channel nodes -->
+          <g class="channel-node">
+            <rect x="20" y="30" width="140" height="46" rx="4" />
+            <text x="90" y="58" text-anchor="middle">Portal</text>
+          </g>
+          <g class="channel-node">
+            <rect x="20" y="100" width="140" height="46" rx="4" />
+            <text x="90" y="128" text-anchor="middle">Excel</text>
+          </g>
+          <g class="channel-node">
+            <rect x="20" y="170" width="140" height="46" rx="4" />
+            <text x="90" y="198" text-anchor="middle">WhatsApp</text>
+          </g>
+          <g class="channel-node">
+            <rect x="20" y="240" width="140" height="46" rx="4" />
+            <text x="90" y="268" text-anchor="middle">Email</text>
+          </g>
+          <g class="channel-node">
+            <rect x="20" y="310" width="140" height="46" rx="4" />
+            <text x="90" y="338" text-anchor="middle">Calls</text>
+          </g>
+
+          <!-- tangled/intersecting connector lines -->
+          <path d="M160,53  C 260,53  260,180 380,180" class="connector" marker-end="url(#arr)" />
+          <path d="M160,123 C 260,123 260,200 380,200" class="connector" marker-end="url(#arr)" />
+          <path d="M160,193 C 260,193 260,190 380,190" class="connector" marker-end="url(#arr)" />
+          <path d="M160,263 C 260,263 260,190 380,190" class="connector" marker-end="url(#arr)" />
+          <path d="M160,333 C 260,333 260,200 380,200" class="connector" marker-end="url(#arr)" />
+
+          <!-- overloaded ops team card -->
+          <g class="ops-node">
+            <rect x="380" y="150" width="120" height="80" rx="6" />
+            <text x="440" y="182" text-anchor="middle" class="ops-title">Operations</text>
+            <text x="440" y="204" text-anchor="middle" class="ops-title">team</text>
+            <!-- stacked task dots to imply overload -->
+            <circle cx="400" cy="220" r="3"/>
+            <circle cx="410" cy="220" r="3"/>
+            <circle cx="420" cy="220" r="3"/>
+            <circle cx="430" cy="220" r="3"/>
+            <circle cx="440" cy="220" r="3"/>
+            <circle cx="450" cy="220" r="3"/>
+            <circle cx="460" cy="220" r="3"/>
+            <circle cx="470" cy="220" r="3"/>
+            <circle cx="480" cy="220" r="3"/>
+          </g>
+        </svg>
+        <figcaption class="visual-caption">Every channel funnels manual coordination into one team.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="calculator" class="calculator" aria-labelledby="calc-title">
+    <div class="container">
+      <header class="calculator-intro">
+        <h2 id="calc-title">Where does your team's time go?</h2>
+        <p>
+          Enter approximate monthly numbers. They do not need to be exact. The calculator will estimate the
+          coordination capacity being consumed by fragmented customer workflows.
+        </p>
+      </header>
+
+      <!-- Progress -->
+      <ol class="progress" aria-label="Calculator progress">
+        <li class="progress-step is-active" data-step="1"><span class="step-num">1</span><span class="step-label">Customer & order volume</span></li>
+        <li class="progress-step" data-step="2"><span class="step-num">2</span><span class="step-label">Coordination activity</span></li>
+        <li class="progress-step" data-step="3"><span class="step-num">3</span><span class="step-label">Result</span></li>
+      </ol>
+
+      <form id="leakage-form" class="card form" novalidate>
+
+        <!-- STEP 1 -->
+        <fieldset class="step is-active" data-step="1" aria-labelledby="step1-title">
+          <legend class="step-title" id="step1-title">
+            <span class="step-eyebrow">Step 1 of 2</span>
+            Customer &amp; order volume
+          </legend>
+
+          <div class="form-grid">
+            <div class="field" data-field>
+              <label for="activeCustomers">Number of active customers/accounts</label>
+              <p class="helper">Customers with active orders during a typical month.</p>
+              <div class="number-input">
+                <button type="button" class="stepper" data-step-btn="down" aria-label="Decrease active customers">−</button>
+                <input id="activeCustomers" name="activeCustomers" type="number" inputmode="numeric" min="0" step="1" value="15" required />
+                <button type="button" class="stepper" data-step-btn="up" aria-label="Increase active customers">+</button>
+              </div>
+              <p class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field>
+              <label for="monthlyOrders">Average orders handled per month</label>
+              <p class="helper">Across all customers and channels.</p>
+              <div class="number-input">
+                <button type="button" class="stepper" data-step-btn="down" aria-label="Decrease monthly orders">−</button>
+                <input id="monthlyOrders" name="monthlyOrders" type="number" inputmode="numeric" min="0" step="1" value="200" required />
+                <button type="button" class="stepper" data-step-btn="up" aria-label="Increase monthly orders">+</button>
+              </div>
+              <p class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field>
+              <label for="orderChannels">Number of different channels used to receive orders</label>
+              <p class="helper">For example: portal, Excel, WhatsApp, email or calls.</p>
+              <div class="number-input">
+                <button type="button" class="stepper" data-step-btn="down" aria-label="Decrease channels">−</button>
+                <input id="orderChannels" name="orderChannels" type="number" inputmode="numeric" min="1" max="10" step="1" value="4" required />
+                <button type="button" class="stepper" data-step-btn="up" aria-label="Increase channels">+</button>
+              </div>
+              <p class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field>
+              <label for="updatesPerOrder">Average customer-status updates per order</label>
+              <p class="helper">Calls, messages or emails sent to communicate order progress.</p>
+              <div class="number-input">
+                <button type="button" class="stepper" data-step-btn="down" aria-label="Decrease updates per order">−</button>
+                <input id="updatesPerOrder" name="updatesPerOrder" type="number" inputmode="numeric" min="0" step="1" value="3" required />
+                <button type="button" class="stepper" data-step-btn="up" aria-label="Increase updates per order">+</button>
+              </div>
+              <p class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field>
+              <label for="peopleUpdatingCustomers">Number of people involved in updating customers</label>
+              <p class="helper">Anyone whose day includes replying to customers about orders.</p>
+              <div class="number-input">
+                <button type="button" class="stepper" data-step-btn="down" aria-label="Decrease people count">−</button>
+                <input id="peopleUpdatingCustomers" name="peopleUpdatingCustomers" type="number" inputmode="numeric" min="1" step="1" value="3" required />
+                <button type="button" class="stepper" data-step-btn="up" aria-label="Increase people count">+</button>
+              </div>
+              <p class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" data-action="next">Continue</button>
+          </div>
+        </fieldset>
+
+        <!-- STEP 2 -->
+        <fieldset class="step" data-step="2" aria-labelledby="step2-title" hidden>
+          <legend class="step-title" id="step2-title">
+            <span class="step-eyebrow">Step 2 of 2</span>
+            Coordination activity
+          </legend>
+
+          <div class="form-grid">
+            <div class="field" data-field>
+              <label for="minutesPerUpdate">Average minutes spent preparing and sending one update</label>
+              <p class="helper">Include gathering information, drafting and sending.</p>
+              <div class="number-input">
+                <button type="button" class="stepper" data-step-btn="down" aria-label="Decrease minutes per update">−</button>
+                <input id="minutesPerUpdate" name="minutesPerUpdate" type="number" inputmode="numeric" min="0" step="1" value="6" required />
+                <button type="button" class="stepper" data-step-btn="up" aria-label="Increase minutes per update">+</button>
+              </div>
+              <p class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field>
+              <label for="monthlyOrderRevisions">Number of order changes or revisions handled per month</label>
+              <p class="helper">Quantity, delivery date, specification or price revisions.</p>
+              <div class="number-input">
+                <button type="button" class="stepper" data-step-btn="down" aria-label="Decrease monthly revisions">−</button>
+                <input id="monthlyOrderRevisions" name="monthlyOrderRevisions" type="number" inputmode="numeric" min="0" step="1" value="35" required />
+                <button type="button" class="stepper" data-step-btn="up" aria-label="Increase monthly revisions">+</button>
+              </div>
+              <p class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field>
+              <label for="monthlyDispatchFollowUps">Number of dispatch-status follow-ups handled per month</label>
+              <p class="helper">Additional calls or messages asking whether an order is ready, loaded or dispatched.</p>
+              <div class="number-input">
+                <button type="button" class="stepper" data-step-btn="down" aria-label="Decrease dispatch follow-ups">−</button>
+                <input id="monthlyDispatchFollowUps" name="monthlyDispatchFollowUps" type="number" inputmode="numeric" min="0" step="1" value="120" required />
+                <button type="button" class="stepper" data-step-btn="up" aria-label="Increase dispatch follow-ups">+</button>
+              </div>
+              <p class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field>
+              <label for="duplicateEntriesPerOrder">Average number of times the same order information is re-entered</label>
+              <p class="helper">Repeat entries per order across spreadsheets, portals, ERP systems or messages.</p>
+              <div class="number-input">
+                <button type="button" class="stepper" data-step-btn="down" aria-label="Decrease duplicate entries">−</button>
+                <input id="duplicateEntriesPerOrder" name="duplicateEntriesPerOrder" type="number" inputmode="numeric" min="0" step="1" value="2" required />
+                <button type="button" class="stepper" data-step-btn="up" aria-label="Increase duplicate entries">+</button>
+              </div>
+              <p class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="field field-wide" data-field>
+              <label for="monthlyDelayedDispatches">Approximate delayed or missed dispatches per month caused by communication or information gaps</label>
+              <p class="helper">A directional estimate is fine.</p>
+              <div class="number-input">
+                <button type="button" class="stepper" data-step-btn="down" aria-label="Decrease delayed dispatches">−</button>
+                <input id="monthlyDelayedDispatches" name="monthlyDelayedDispatches" type="number" inputmode="numeric" min="0" step="1" value="6" required />
+                <button type="button" class="stepper" data-step-btn="up" aria-label="Increase delayed dispatches">+</button>
+              </div>
+              <p class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-actions form-actions-split">
+            <button type="button" class="btn btn-ghost" data-action="back">Back</button>
+            <button type="submit" class="btn btn-primary">Show My Leakage</button>
+          </div>
+        </fieldset>
+
+        <!-- LOADING -->
+        <div class="loading" data-loading hidden>
+          <div class="loading-indicator" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Calculating coordination leakage…</span>
+          </div>
+        </div>
+      </form>
+
+      <!-- RESULT -->
+      <section id="result" class="result" aria-labelledby="result-title" hidden>
+        <header class="result-header">
+          <h2 id="result-title">Your multi-customer operations leakage</h2>
+          <p class="result-summary">
+            Based on approximately <strong data-result="monthlyOrders">0</strong> monthly orders across
+            <strong data-result="activeCustomers">0</strong> active customers.
+          </p>
+        </header>
+
+        <div class="result-cards">
+          <article class="result-card">
+            <p class="result-label">Customer coordination hours</p>
+            <p class="result-value"><span data-result="customerCoordinationHours">0</span> <span class="unit">hours/month</span></p>
+          </article>
+          <article class="result-card">
+            <p class="result-label">Duplicate data-entry hours</p>
+            <p class="result-value"><span data-result="duplicateEntryHours">0</span> <span class="unit">hours/month</span></p>
+          </article>
+          <article class="result-card">
+            <p class="result-label">Order-status follow-up hours</p>
+            <p class="result-value"><span data-result="orderStatusHours">0</span> <span class="unit">hours/month</span></p>
+          </article>
+          <article class="result-card highlight">
+            <p class="result-label">People-days spent on coordination</p>
+            <p class="result-value"><span data-result="peopleDays">0</span> <span class="unit">days/month</span></p>
+          </article>
+        </div>
+
+        <div class="score-panel">
+          <p class="score-eyebrow">Your operations leakage score</p>
+          <p class="score-value"><span data-result="score">0</span><span class="score-denominator">/100</span></p>
+
+          <div class="gauge" role="img" aria-labelledby="gauge-label">
+            <span class="gauge-track" aria-hidden="true">
+              <span class="gauge-seg" data-seg="controlled"  style="left:0%;width:25%"></span>
+              <span class="gauge-seg" data-seg="fragmented"  style="left:25%;width:25%"></span>
+              <span class="gauge-seg" data-seg="reactive"    style="left:50%;width:25%"></span>
+              <span class="gauge-seg" data-seg="high-risk"   style="left:75%;width:25%"></span>
+              <span class="gauge-marker" data-gauge-marker style="left:0%"></span>
+            </span>
+            <ul class="gauge-labels" aria-hidden="true">
+              <li>0–25<br /><span>Controlled</span></li>
+              <li>26–50<br /><span>Fragmented</span></li>
+              <li>51–75<br /><span>Reactive</span></li>
+              <li>76–100<br /><span>High-risk</span></li>
+            </ul>
+            <p id="gauge-label" class="visually-hidden">Score gauge showing leakage classification.</p>
+          </div>
+
+          <div class="classification" data-classification>
+            <p class="classification-title" data-result="classificationTitle">Controlled</p>
+            <p class="classification-desc" data-result="classificationDesc"></p>
+          </div>
+        </div>
+
+        <p class="disclosure">
+          This is a directional estimate based on the information provided. Duplicate-entry time uses a
+          conservative assumption of three minutes per repeat entry. One people-day equals eight working hours.
+        </p>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-ghost" data-action="recalculate">Recalculate</button>
+          <button type="button" class="btn btn-primary" data-action="request-report">Get My Detailed Report</button>
+          <button type="button" class="btn btn-ghost" data-action="print">Print / save as PDF</button>
+        </div>
+
+        <!-- INLINE LEAD CAPTURE -->
+        <div id="report-form" class="lead-capture" hidden>
+          <header>
+            <h3>Send me the detailed breakdown</h3>
+            <p>Receive your leakage summary, score interpretation and the operational areas worth reviewing first.</p>
+          </header>
+
+          <form id="lead-form" novalidate>
+            <div class="form-grid">
+              <div class="field" data-field>
+                <label for="lead-name">Name</label>
+                <input id="lead-name" name="name" type="text" autocomplete="name" required />
+                <p class="field-error" role="alert" aria-live="polite"></p>
+              </div>
+              <div class="field" data-field>
+                <label for="lead-email">Work email</label>
+                <input id="lead-email" name="email" type="email" autocomplete="email" required />
+                <p class="field-error" role="alert" aria-live="polite"></p>
+              </div>
+              <div class="field" data-field>
+                <label for="lead-company">Company name</label>
+                <input id="lead-company" name="company" type="text" autocomplete="organization" required />
+                <p class="field-error" role="alert" aria-live="polite"></p>
+              </div>
+              <div class="field" data-field>
+                <label for="lead-phone">Contact number <span class="optional">(optional)</span></label>
+                <input id="lead-phone" name="phone" type="tel" autocomplete="tel" />
+              </div>
+            </div>
+            <p class="consent">
+              By submitting, you agree to be contacted about your diagnostic. No mailing-list opt-in is
+              preselected.
+            </p>
+            <div class="form-actions form-actions-split">
+              <button type="button" class="btn btn-ghost" data-action="cancel-report">Cancel</button>
+              <button type="submit" class="btn btn-primary">Send My Report</button>
+            </div>
+          </form>
+
+          <div class="lead-success" hidden>
+            <p><strong>Your report request has been received.</strong> We will be in touch shortly.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- COMPARISON / CONVERSION SECTION -->
+  <section id="comparison" class="comparison" aria-labelledby="comparison-title">
+    <div class="container">
+      <header class="section-head">
+        <h2 id="comparison-title">What if every customer did not require a different operating process?</h2>
+      </header>
+
+      <div class="comparison-grid">
+        <!-- TODAY -->
+        <article class="comparison-col">
+          <p class="col-eyebrow">Today</p>
+          <div class="today-diagram" aria-label="Diagram of five customer channels intersecting into one operations team">
+            <svg viewBox="0 0 560 420" role="img" xmlns="http://www.w3.org/2000/svg">
+              <title>Today: fragmented channels tangled into one operations team</title>
+              <defs>
+                <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#4b5563" />
+                </marker>
+              </defs>
+
+              <g class="customer-card">
+                <rect x="10" y="20" width="150" height="52" rx="4" />
+                <text x="85" y="45" text-anchor="middle" class="c-name">Customer A</text>
+                <text x="85" y="63" text-anchor="middle" class="c-channel">Portal</text>
+              </g>
+              <g class="customer-card">
+                <rect x="10" y="100" width="150" height="52" rx="4" />
+                <text x="85" y="125" text-anchor="middle" class="c-name">Customer B</text>
+                <text x="85" y="143" text-anchor="middle" class="c-channel">Excel</text>
+              </g>
+              <g class="customer-card">
+                <rect x="10" y="180" width="150" height="52" rx="4" />
+                <text x="85" y="205" text-anchor="middle" class="c-name">Customer C</text>
+                <text x="85" y="223" text-anchor="middle" class="c-channel">WhatsApp</text>
+              </g>
+              <g class="customer-card">
+                <rect x="10" y="260" width="150" height="52" rx="4" />
+                <text x="85" y="285" text-anchor="middle" class="c-name">Customer D</text>
+                <text x="85" y="303" text-anchor="middle" class="c-channel">Email</text>
+              </g>
+              <g class="customer-card">
+                <rect x="10" y="340" width="150" height="52" rx="4" />
+                <text x="85" y="365" text-anchor="middle" class="c-name">Customer E</text>
+                <text x="85" y="383" text-anchor="middle" class="c-channel">Calls</text>
+              </g>
+
+              <!-- tangled connectors -->
+              <path d="M160,46  C 320,300 320,120 400,180" class="tangled" marker-end="url(#arr2)"/>
+              <path d="M160,126 C 320,60  320,300 400,210" class="tangled" marker-end="url(#arr2)"/>
+              <path d="M160,206 C 320,380 320,60  400,205" class="tangled" marker-end="url(#arr2)"/>
+              <path d="M160,286 C 320,80  320,340 400,200" class="tangled" marker-end="url(#arr2)"/>
+              <path d="M160,366 C 320,120 320,60  400,215" class="tangled" marker-end="url(#arr2)"/>
+
+              <g class="ops-card">
+                <rect x="400" y="160" width="150" height="90" rx="6"/>
+                <text x="475" y="195" text-anchor="middle" class="ops-title">Operations</text>
+                <text x="475" y="217" text-anchor="middle" class="ops-title">team</text>
+              </g>
+            </svg>
+            <p class="diagram-caption">Constantly translating between systems.</p>
+          </div>
+        </article>
+
+        <!-- ARROW -->
+        <div class="comparison-arrow" aria-hidden="true">
+          <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 6 L30 46" stroke="currentColor" stroke-width="2" fill="none"/>
+            <path d="M18 36 L30 54 L42 36" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- WITH SHARED VISIBILITY -->
+        <article class="comparison-col">
+          <p class="col-eyebrow">With shared operational visibility</p>
+          <div class="shared-diagram" aria-label="Diagram of five customer channels feeding into one structured operational view">
+            <svg viewBox="0 0 560 420" role="img" xmlns="http://www.w3.org/2000/svg">
+              <title>With shared visibility: channels feed into one structured operational view</title>
+              <defs>
+                <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#0d5a2c" />
+                </marker>
+              </defs>
+
+              <g class="customer-card">
+                <rect x="10" y="20" width="150" height="52" rx="4"/>
+                <text x="85" y="45" text-anchor="middle" class="c-name">Customer A</text>
+                <text x="85" y="63" text-anchor="middle" class="c-channel">Portal</text>
+              </g>
+              <g class="customer-card">
+                <rect x="10" y="100" width="150" height="52" rx="4"/>
+                <text x="85" y="125" text-anchor="middle" class="c-name">Customer B</text>
+                <text x="85" y="143" text-anchor="middle" class="c-channel">Excel</text>
+              </g>
+              <g class="customer-card">
+                <rect x="10" y="180" width="150" height="52" rx="4"/>
+                <text x="85" y="205" text-anchor="middle" class="c-name">Customer C</text>
+                <text x="85" y="223" text-anchor="middle" class="c-channel">WhatsApp</text>
+              </g>
+              <g class="customer-card">
+                <rect x="10" y="260" width="150" height="52" rx="4"/>
+                <text x="85" y="285" text-anchor="middle" class="c-name">Customer D</text>
+                <text x="85" y="303" text-anchor="middle" class="c-channel">Email</text>
+              </g>
+              <g class="customer-card">
+                <rect x="10" y="340" width="150" height="52" rx="4"/>
+                <text x="85" y="365" text-anchor="middle" class="c-name">Customer E</text>
+                <text x="85" y="383" text-anchor="middle" class="c-channel">Calls</text>
+              </g>
+
+              <!-- clean, parallel connectors -->
+              <path d="M160,46  C 260,46  260,206 380,52"  class="clean" marker-end="url(#arr3)"/>
+              <path d="M160,126 C 260,126 260,206 380,124" class="clean" marker-end="url(#arr3)"/>
+              <path d="M160,206 C 260,206 260,206 380,196" class="clean" marker-end="url(#arr3)"/>
+              <path d="M160,286 C 260,286 260,206 380,268" class="clean" marker-end="url(#arr3)"/>
+              <path d="M160,366 C 260,366 260,206 380,340" class="clean" marker-end="url(#arr3)"/>
+
+              <!-- Shared view: single card with 5 stacked rows -->
+              <g class="shared-card">
+                <rect x="380" y="20" width="170" height="380" rx="8"/>
+                <text x="465" y="46" text-anchor="middle" class="shared-title">One operational view</text>
+                <g class="row"><rect x="395" y="70"  width="140" height="46" rx="4"/><text x="465" y="98"  text-anchor="middle">Order received</text></g>
+                <g class="row"><rect x="395" y="142" width="140" height="46" rx="4"/><text x="465" y="170" text-anchor="middle">Revision recorded</text></g>
+                <g class="row"><rect x="395" y="214" width="140" height="46" rx="4"/><text x="465" y="242" text-anchor="middle">Stock allocated</text></g>
+                <g class="row"><rect x="395" y="286" width="140" height="46" rx="4"/><text x="465" y="314" text-anchor="middle">Production status</text></g>
+                <g class="row"><rect x="395" y="358" width="140" height="34" rx="4"/><text x="465" y="380" text-anchor="middle">Dispatch status</text></g>
+              </g>
+            </svg>
+            <p class="diagram-caption">Customers can keep their preferred channels. Your operations team should not have to manually translate every update.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="final-cta" class="final-cta" aria-labelledby="final-cta-title">
+    <div class="container final-cta-inner">
+      <h2 id="final-cta-title">See where the coordination is breaking down</h2>
+      <p>
+        Gemba can map one live customer-order workflow—from order receipt to dispatch—and identify where
+        follow-ups, repeat entries and visibility gaps are consuming time.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#top" data-event="workflow_cta_clicked">Map My Current Workflow</a>
+        <a class="btn btn-ghost" href="#result" data-event="review_results_clicked">Review My Results</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container footer-inner">
+    <p>© <span data-year></span> Gemba Concepts. Operational visibility for manufacturing teams.</p>
+    <p class="footer-note">Directional diagnostic. Values based on inputs you provide.</p>
+  </div>
+</footer>
+
+<script src="assets/calculator.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
